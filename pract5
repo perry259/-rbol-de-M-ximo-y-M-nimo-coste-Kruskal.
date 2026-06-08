@@ -1,0 +1,62 @@
+grafo = [
+    ('A', 'B', 4),
+    ('A', 'C', 2),
+    ('B', 'C', 1),
+    ('B', 'D', 5),
+    ('C', 'D', 8),
+    ('C', 'E', 10),
+    ('D', 'E', 2),
+    ('D', 'F', 6),
+    ('E', 'F', 3)
+]
+
+padre = {}
+
+def encontrar(nodo):
+    if padre[nodo] != nodo:
+        padre[nodo] = encontrar(padre[nodo])
+    return padre[nodo]
+
+def unir(a, b):
+    raizA = encontrar(a)
+    raizB = encontrar(b)
+    padre[raizB] = raizA
+
+nodos = set()
+
+for origen, destino, peso in grafo:
+    nodos.add(origen)
+    nodos.add(destino)
+
+for nodo in nodos:
+    padre[nodo] = nodo
+
+grafo.sort(key=lambda x: x[2])
+
+mst = []
+costo_total = 0
+
+print("=== KRUSKAL MINIMO ===")
+
+for origen, destino, peso in grafo:
+
+    print(f"\nEvaluando: {origen}-{destino} ({peso})")
+
+    if encontrar(origen) != encontrar(destino):
+
+        unir(origen, destino)
+
+        mst.append((origen, destino, peso))
+        costo_total += peso
+
+        print("Arista agregada")
+
+    else:
+        print("Descartada porque forma ciclo")
+
+print("\n=== RESULTADO FINAL ===")
+
+for origen, destino, peso in mst:
+    print(f"{origen} -- {destino} = {peso}")
+
+print(f"\nCosto Total = {costo_total}")
